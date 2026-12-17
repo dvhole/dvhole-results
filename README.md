@@ -1,0 +1,42 @@
+# reqproof results
+
+Findings from auditing the test benches of open-source hardware blocks, each with a script you can run yourself using free tools.
+
+## How we audit a test bench
+
+For each requirement of a block, we plant small bugs in the signals that implement it. Then we run the project's own tests, unchanged, and record whether they notice. Each requirement ends up in one of three states:
+
+- **checked**: the tests fail when the behaviour is broken;
+- **exercised, not checked**: the tests run the behaviour, but nothing notices when it breaks;
+- **never exercised**: the tests never reach the behaviour at all.
+
+A bug counts as noticed only when the test fails with a confirmed difference in the design's outputs. A run that hangs after the bug took effect counts as missed.
+
+When a requirement is not checked, we write the test that closes the gap and measure it with the same planted bugs.
+
+## What is in this repository
+
+Each folder under [`findings/`](findings/) holds one finding:
+
+- a README with the requirement, what the shipped test does, and the result;
+- the planted bug as a small patch against the project at a pinned commit;
+- the added test or check, as a patch or a file;
+- `run.sh`, which reproduces the result and prints `reproduced` or `NOT reproduced`.
+
+You don't need any reqproof software. The scripts use git, bash, `patch` and the simulator the project itself uses.
+
+| Finding | Project | What it shows |
+|---|---|---|
+| [i2c-rxack](findings/i2c-rxack/) | OpenCores I2C master | The shipped test passes when the core reports every transfer as refused. A two-line check catches it. |
+
+## Running
+
+```sh
+./findings/<name>/run.sh
+```
+
+`fetch.sh` clones each project at the commit the result was measured on, into `third_party/`, which is not part of this repository.
+
+## License
+
+Our files (scripts, patches, tests and text) are under the Apache License 2.0 ([`LICENSE`](LICENSE)). The audited projects keep their own licences. They are fetched from their own repositories, and none of their files are copied here.

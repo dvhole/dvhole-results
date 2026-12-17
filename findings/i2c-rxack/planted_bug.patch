@@ -1,0 +1,11 @@
+--- a/rtl/verilog/i2c_master_top.v
++++ b/rtl/verilog/i2c_master_top.v
+@@ -293,7 +293,7 @@ module i2c_master_top
+ 	  else
+ 	    begin
+ 	        al       <= i2c_al | (al & ~sta);
+-	        rxack    <= irxack;
++	        rxack    <= 1'b1;
+ 	        tip      <= (rd | wr);
+ 	        // interrupt request flag is always generated
+ 	        irq_flag <=  (done | slave_done| i2c_al | slave_dat_req |

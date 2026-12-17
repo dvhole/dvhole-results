@@ -1,0 +1,11 @@
+--- a/bench/verilog/tst_bench_top.v
++++ b/bench/verilog/tst_bench_top.v
+@@ -263,6 +263,8 @@ module tst_bench_top();
+ 	      while(q[1])
+ 	           u0.wb_read(0, SR, q); // poll it until it is zero
+ 	      $display("status: %t tip==0", $time);
++	      if(q[7])
++	        $display("ERROR: Expected ACK, received NACK");
+ 
+ 	      // send memory address
+ 	      u0.wb_write(1, TXR,     8'h01); // present slave's memory address

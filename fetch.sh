@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Clones each audited project at the exact commit the results were measured on, into third_party/.
+# Usage: ./fetch.sh [name ...]   (no name: all)
+set -euo pipefail
+cd "$(dirname "$0")"
+PINS="
+freecores_i2c  https://github.com/freecores/i2c  3b067f00ccced753b0502024766a51f58f3e04bc
+"
+names=("$@"); [ ${#names[@]} -eq 0 ] && names=($(echo "$PINS" | awk 'NF {print $1}'))
+mkdir -p third_party
+for n in "${names[@]}"; do
+  read -r url commit <<< "$(echo "$PINS" | awk -v n="$n" '$1 == n {print $2, $3}')"
+  [ -n "${url:-}" ] || { echo "unknown project: $n" >&2; exit 2; }
+  [ -d "third_party/$n/.git" ] || git clone --quiet "$url" "third_party/$n"
+  git -C "third_party/$n" fetch --quiet origin "$commit" 2>/dev/null || true
+  git -C "third_party/$n" checkout --quiet "$commit"
+  [ "$(git -C "third_party/$n" rev-parse HEAD)" = "$commit" ] || { echo "$n is not at $commit" >&2; exit 1; }
+  echo "$n at $commit"
+done
