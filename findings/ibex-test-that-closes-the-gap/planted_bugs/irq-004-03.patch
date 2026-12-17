@@ -1,0 +1,11 @@
+--- a/rtl/ibex_controller.sv
++++ b/rtl/ibex_controller.sv
+@@ -487,7 +487,7 @@
+ 
+   // NMI can be produced from an external (irq_nm_i top level input) or an internal (within
+   // ibex_core) source. For internal sources the cause is specified via irq_nm_int_cause.
+-  assign irq_nm = irq_nm_ext_i | irq_nm_int;
++  assign irq_nm = 1'b0;
+ 
+   // MIE bit only applies when in M mode
+   assign irq_enabled = csr_mstatus_mie_i | (priv_mode_i == PRIV_LVL_U);

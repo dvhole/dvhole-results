@@ -1,0 +1,57 @@
+requirement,statement,faults,noticed: compliance CI,noticed: compliance CI + our test,left: equivalent or not in this configuration
+ALU-001,"ADD writes rs1 plus rs2, and SUB writes rs1 minus rs2, modulo 2^32 to rd.",16,15,15,1
+ALU-002,"XOR, OR and AND write the bitwise XOR, OR and AND of rs1 and rs2 to rd.",12,12,12,0
+ALU-003,"SLL shifts rs1 left by the low five bits of rs2, fills with zeros, and writes the result to rd.",8,8,8,0
+ALU-004,"SRL shifts rs1 right with zero fill and SRA shifts it right with sign fill, both by the low five bits of rs2.",16,16,16,0
+ALU-005,"SLT and SLTU write 1 to rd when rs1 is less than rs2 (signed, respectively unsigned), and 0 otherwise.",18,18,18,0
+BR-001,BEQ branches when rs1 equals rs2 and BNE branches when they differ; otherwise execution falls through to the next instruction.,16,16,16,0
+BR-002,"BLT, BLTU, BGE and BGEU branch when the signed or unsigned comparison of rs1 and rs2 holds, and fall through otherwise.",11,11,11,0
+MEM-001,"LB and LBU load the addressed byte into rd, sign-extended for LB and zero-extended for LBU.",11,11,11,0
+MEM-002,"LH and LHU load the addressed halfword into rd, sign-extended for LH and zero-extended for LHU.",11,11,11,0
+MEM-003,"SB writes only the addressed byte and leaves the other bytes of the word unchanged, for each of the four byte offsets.",16,16,16,0
+MEM-004,A misaligned load or store completes as two word-aligned bus accesses and raises no exception.,16,3,16,0
+MEM-005,LW loads the 32-bit word at the addressed location into rd.,8,8,8,0
+MEM-006,"SH writes only the two bytes of the addressed halfword, for each byte offset 0 to 3.",19,10,19,0
+MEM-007,SW stores all four bytes of rs2 at the addressed word-aligned location.,10,9,10,0
+MUL-001,MUL writes the low 32 bits of rs1 times rs2 to rd.,18,18,18,0
+MUL-002,"MULH treats both operands as signed, MULHSU treats only rs1 as signed, and MULHU treats both as unsigned, and each writes the high 32 bits of the product to rd.",16,16,16,0
+DIV-001,DIV and DIVU write all ones (-1) to rd when rs2 is zero.,6,6,6,0
+DIV-002,REM and REMU write rs1 to rd when rs2 is zero.,4,4,4,0
+DIV-003,"For DIV, the quotient is negated when the operand signs differ (a zero quotient stays zero); for REM, the remainder takes the sign of rs1; the divisor is nonzero.",8,8,8,0
+DIV-004,"DIV of the most negative 32-bit value by -1 writes that value to rd, and REM of the same operands writes zero.",7,7,7,0
+EXC-001,An undefined or reserved 32-bit instruction raises an illegal instruction exception with mcause 2.,8,3,8,0
+EXC-002,"A reserved compressed encoding in quadrant 0 (C.ADDI4SPN with zero immediate, and other quadrant 0 reserved arms) raises an illegal instruction exception. Sampled: four of the quadrant 0 reserved arms, not all.",14,2,5,9
+EXC-003,ECALL in M-mode raises an environment call exception with mcause 11.,8,3,8,0
+EXC-004,A load or store that receives a bus error raises a load access fault with mcause 5 or a store access fault with mcause 7.,8,0,8,0
+EXC-005,"With dcsr.ebreakm clear, EBREAK raises a breakpoint exception with mcause 3.",8,3,8,0
+EXC-006,"A reserved compressed encoding in quadrants 1 and 2 raises an illegal instruction exception. Sampled: four of the reserved arms, not all.",18,6,15,3
+TRP-001,"On an exception, mepc receives the address of the trapping instruction, mcause receives the cause code, and mtval receives the trap value supplied by the trap logic.",23,0,23,0
+TRP-002,Taking a trap clears mstatus.MIE and copies the previous MIE value into mstatus.MPIE.,7,0,7,0
+TRP-003,"MRET sets mstatus.MIE from MPIE, sets MPIE to 1, and continues execution at mepc.",11,3,10,1
+TRP-004,"Exceptions jump to the base address in mtvec, vectored interrupts jump to that base plus four times the cause ID, and the NMI jumps to that base plus 0x7C.",19,0,12,7
+IRQ-001,A machine-mode maskable interrupt is taken only when mstatus.MIE is set; in U-mode the global enable does not apply.,4,0,4,0
+IRQ-002,A pending timer interrupt traps with mcause 0x80000007 only when mstatus.MIE and mie.MTIE are both set (M-mode).,12,0,12,0
+IRQ-003,"A pending external interrupt traps with mcause 0x8000000B and a pending software interrupt traps with mcause 0x80000003, when mstatus.MIE and the matching mie bit are set.",14,0,14,0
+IRQ-004,"A non-maskable interrupt is taken regardless of mstatus.MIE and mie, and the core stays in NMI mode until MRET clears it.",16,3,15,1
+IRQ-005,"Interrupts are not taken while the core is in debug mode, while single-stepping, or while an NMI handler runs.",4,3,4,0
+IRQ-006,WFI resumes execution when an enabled interrupt is pending.,4,0,4,0
+CSR-001,"misa reads a hard-wired value with the I, M, C and U bits set, and writes do not change it.",4,0,4,0
+CSR-002,mhartid reads the value of the hart_id_i input.,4,3,4,0
+CSR-003,"mtvec reads back its base address with bits 7:2 zero and MODE set to vectored, and a write sets the base address.",8,0,8,0
+CSR-004,mscratch is read/write: a write stores the value and a read returns the stored value.,10,10,10,0
+CNT-001,"mcycle increments on every clock cycle and minstret increments for each retired instruction, unless its mcountinhibit bit is set.",11,0,11,0
+CNT-002,In this configuration a write to mcountinhibit keeps bits 0 and 2 and bit 1 and the bits for the MHPM counters read as zero.,17,0,14,3
+DBG-001,"DRET continues execution at dpc, and DRET outside debug mode raises an illegal instruction exception.",8,3,7,1
+DBG-002,"On debug entry, dpc receives the address where execution stopped and dcsr.cause receives the debug cause.",11,0,11,0
+DBG-003,"A debug entry jumps to the debug halt address DmHaltAddr, and an exception taken in debug mode jumps to DmExceptionAddr.",8,0,6,2
+FENC-001,"FENCE.I causes the instructions after it to be fetched again, so that they are not taken from the prefetch buffer.",9,0,8,1
+RST-001,After reset the first instruction fetch is from the boot address with its low byte replaced by 0x80.,4,3,3,1
+REG-001,"Register x0 reads as zero, and writes to x1 to x31 are stored and read back.",20,8,8,12
+JMP-001,JAL writes the address of the next instruction to rd and jumps to the address plus its J-immediate.,23,11,23,0
+JMP-002,JALR writes the address of the next instruction to rd and jumps to rs1 plus its I-immediate.,23,10,21,2
+UPP-001,"LUI writes the 20-bit upper immediate, with the low 12 bits zero, to rd.",10,9,9,1
+UPP-002,AUIPC writes the address of the AUIPC instruction plus the 20-bit upper immediate to rd.,10,10,10,0
+CMP-001,"C.LW and C.LWSP expand to LW, and C.SW expands to SW, with the same registers and offsets.",12,12,12,0
+CMP-002,"C.ADDI4SPN, C.ADDI, C.LI and C.LUI expand to ADDI, ADDI, ADDI and LUI with the same registers and immediates.",16,16,16,0
+CMP-003,"C.J and C.JAL expand to JAL with x0 or x1 as rd, and C.BEQZ and C.BNEZ expand to BEQ and BNE comparing rs1' with x0.",8,8,8,0
+CMP-004,"C.MV expands to ADD with x0, C.ADD to ADD, C.JR to JALR with rd x0, and C.JALR to JALR with rd x1.",16,16,16,0

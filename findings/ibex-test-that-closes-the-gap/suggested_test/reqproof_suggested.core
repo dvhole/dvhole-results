@@ -1,0 +1,38 @@
+CAPI=2:
+# reqproof suggested test for lowRISC Ibex (not part of Ibex). Built like
+# dv/riscv_compliance/ibex_riscv_compliance.core, with reqproof_suggested_top as the top-level.
+# The top-level takes the core's parameters from its own defaults, which are those of the
+# compliance top-level, so no configuration options are passed.
+name: "reqproof:ibex:suggested:0.1"
+description: "reqproof suggested test: interrupts, debug, traps, CSRs and counters"
+filesets:
+  files_sim:
+    depend:
+      - lowrisc:ibex:ibex_top_tracing
+      - lowrisc:ibex:sim_shared
+    files:
+      - reqproof_suggested_top.sv
+    file_type: systemVerilogSource
+
+  files_verilator:
+    depend:
+      - lowrisc:dv_verilator:memutil_verilator
+      - lowrisc:dv_verilator:simutil_verilator
+    files:
+      - reqproof_suggested.cc: { file_type: cppSource }
+      - ../riscv_compliance/lint/verilator_waiver.vlt: {file_type: vlt}
+
+targets:
+  sim:
+    default_tool: verilator
+    filesets:
+      - files_sim
+      - tool_verilator ? (files_verilator)
+    toplevel: reqproof_suggested_top
+    tools:
+      verilator:
+        mode: cc
+        verilator_options:
+          - '-CFLAGS "-std=c++17 -Wall -DTOPLEVEL_NAME=reqproof_suggested_top -g"'
+          - '-LDFLAGS "-pthread -lutil -lelf"'
+          - "-Wall"
