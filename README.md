@@ -40,6 +40,10 @@ You don't need any reqproof software. The scripts use git, bash, `patch` and the
 
 `fetch.sh` clones each project at the commit the result was measured on, into `third_party/`, which is not part of this repository.
 
+## Getting your test bench audited
+
+Want a test bench audited? The first audit of a public block is free: open an issue with a link to the project.
+
 ## License
 
 Our files (scripts, patches, tests and text) are under the Apache License 2.0 ([`LICENSE`](LICENSE)). The audited projects keep their own licences. They are fetched from their own repositories, and none of their files are copied here.
