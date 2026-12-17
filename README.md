@@ -29,6 +29,7 @@ You don't need any reqproof software. The scripts use git, bash, `patch` and the
 |---|---|---|
 | [i2c-rxack](findings/i2c-rxack/) | OpenCores I2C master | The shipped test passes when the core reports every transfer as refused. A two-line check catches it. |
 | [aes-init-while-busy](findings/aes-init-while-busy/) | secworks AES | A real design bug: init during block processing gave a wrong ciphertext with no error. Found by a test for a requirement the shipped test never exercised; the author fixed the design. |
+| [ibex-multiplier-never-built](findings/ibex-multiplier-never-built/) | lowRISC Ibex | The compliance CI never built the single-cycle multiplier its OpenTitan configuration selects: a planted bug in it went unseen. lowRISC fixed the test flow. |
 
 ## Running
 

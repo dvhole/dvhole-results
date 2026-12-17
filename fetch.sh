@@ -7,6 +7,9 @@ PINS="
 freecores_i2c       https://github.com/freecores/i2c     3b067f00ccced753b0502024766a51f58f3e04bc
 secworks_aes_before https://github.com/secworks/aes      80dc4718e1dcbbdb4b0dd1bdb393d8f7b98981dc
 secworks_aes_fixed  https://github.com/secworks/aes      c1adfd2eaf331345cca3d66c021aad8d99f2b743
+ibex_before         https://github.com/lowRISC/ibex           741f02acd1a9dddf5d4ce04a7274b97a04b60264
+ibex_fixed          https://github.com/lowRISC/ibex           4abb56993de5b972c98a1158fca4e644eabb15e1
+riscv_compliance    https://github.com/riscv/riscv-compliance 844c6660ef3f0d9b96957991109dfd80cc4938e2
 "
 names=("$@"); [ ${#names[@]} -eq 0 ] && names=($(echo "$PINS" | awk 'NF {print $1}'))
 mkdir -p third_party
