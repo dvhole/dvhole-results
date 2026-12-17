@@ -19,7 +19,7 @@ When a requirement is not checked, we write the test that closes the gap and mea
 Each folder under [`findings/`](findings/) holds one finding:
 
 - a README with the requirement, what the shipped test does, and the result;
-- the planted bug as a small patch against the project at a pinned commit;
+- the planted bug as a small patch against the project at a pinned commit (or, for a real design bug, the commits before and after the fix);
 - the added test or check, as a patch or a file;
 - `run.sh`, which reproduces the result and prints `reproduced` or `NOT reproduced`.
 
@@ -28,6 +28,7 @@ You don't need any reqproof software. The scripts use git, bash, `patch` and the
 | Finding | Project | What it shows |
 |---|---|---|
 | [i2c-rxack](findings/i2c-rxack/) | OpenCores I2C master | The shipped test passes when the core reports every transfer as refused. A two-line check catches it. |
+| [aes-init-while-busy](findings/aes-init-while-busy/) | secworks AES | A real design bug: init during block processing gave a wrong ciphertext with no error. Found by a test for a requirement the shipped test never exercised; the author fixed the design. |
 
 ## Running
 

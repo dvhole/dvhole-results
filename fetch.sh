@@ -4,7 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 PINS="
-freecores_i2c  https://github.com/freecores/i2c  3b067f00ccced753b0502024766a51f58f3e04bc
+freecores_i2c       https://github.com/freecores/i2c     3b067f00ccced753b0502024766a51f58f3e04bc
+secworks_aes_before https://github.com/secworks/aes      80dc4718e1dcbbdb4b0dd1bdb393d8f7b98981dc
+secworks_aes_fixed  https://github.com/secworks/aes      c1adfd2eaf331345cca3d66c021aad8d99f2b743
 "
 names=("$@"); [ ${#names[@]} -eq 0 ] && names=($(echo "$PINS" | awk 'NF {print $1}'))
 mkdir -p third_party
