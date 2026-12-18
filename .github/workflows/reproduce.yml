@@ -1,0 +1,42 @@
+# Runs every finding's run.sh on a clean Ubuntu machine, with the tools from the README.
+# A finding passes only if its script prints "reproduced".
+name: reproduce
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"  # weekly, so a change upstream (a moved commit, a new tool version) shows up
+permissions:
+  contents: read
+jobs:
+  finding:
+    name: ${{ matrix.finding }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        finding:
+          - i2c-rxack
+          - aes-init-while-busy
+          - ibex-multiplier-never-built
+          - ibex-test-that-closes-the-gap
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Install the simulators and compiler (Ubuntu packages)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends iverilog verilator gcc-riscv64-unknown-elf srecord
+      - name: Install FuseSoC (Ibex findings only)
+        if: startsWith(matrix.finding, 'ibex')
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q -r requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Tool versions
+        run: |
+          iverilog -V 2>&1 | head -1; verilator --version; riscv64-unknown-elf-gcc --version | head -1
+          command -v fusesoc >/dev/null && fusesoc --version || true
+      - name: Reproduce
+        run: ./findings/${{ matrix.finding }}/run.sh

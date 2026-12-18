@@ -32,6 +32,20 @@ You don't need any reqproof software. The scripts use git, bash, `patch` and the
 | [ibex-multiplier-never-built](findings/ibex-multiplier-never-built/) | lowRISC Ibex | The compliance CI never built the single-cycle multiplier its OpenTitan configuration selects: a planted bug in it went unseen. lowRISC fixed the test flow. |
 | [ibex-test-that-closes-the-gap](findings/ibex-test-that-closes-the-gap/) | lowRISC Ibex | The compliance CI noticed 368 of 657 planted bugs. With one added test written from the requirements, 612; every bug left is one no test can notice or one this build doesn't contain. A sample of eight reproduces with free tools. |
 
+## What you need
+
+A Linux machine with free tools. On Ubuntu 24.04:
+
+```sh
+sudo apt-get install iverilog verilator gcc-riscv64-unknown-elf srecord
+# FuseSoC, for the two Ibex findings only:
+python3 -m venv ~/reqproof-venv
+~/reqproof-venv/bin/pip install -r requirements.txt
+export PATH="$HOME/reqproof-venv/bin:$PATH"
+```
+
+The I2C and AES findings need only Icarus Verilog and take seconds. The Ibex findings also use Verilator, FuseSoC and a RISC-V GCC, and take minutes (each script says how long). The results were measured with the Ubuntu 24.04 versions: Icarus Verilog 12.0, Verilator 5.020, GCC 13.2, and FuseSoC 2.4.3 as pinned in [`requirements.txt`](requirements.txt).
+
 ## Running
 
 ```sh
@@ -39,6 +53,8 @@ You don't need any reqproof software. The scripts use git, bash, `patch` and the
 ```
 
 `fetch.sh` clones each project at the commit the result was measured on, into `third_party/`, which is not part of this repository.
+
+The same scripts run on a clean Ubuntu machine on every change and once a week ([`reproduce.yml`](.github/workflows/reproduce.yml)).
 
 ## Getting your test bench audited
 
