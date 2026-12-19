@@ -1,4 +1,4 @@
-// Suggested test for lowRISC Ibex, written for reqproof (not part of Ibex).
+// Suggested test for lowRISC Ibex, written for DVhole (not part of Ibex).
 //
 // The compliance top-level (dv/riscv_compliance/rtl/ibex_riscv_compliance.sv) ties every
 // interrupt input and the debug request to 0, so the shipped tests can never reach them.
@@ -16,7 +16,7 @@
 //   0x30008  write: raise the lines in bit mask <value[4:0]> after <value[31:8]> clocks.
 //   0x3000C  write: print "SUGGESTED IBEX CHECK <value>" (progress).
 // Any address outside RAM (0x0 to 0xFFFF) and this device gets a bus error from the bus.
-module reqproof_suggested_top (
+module dvhole_suggested_top (
   input IO_CLK,
   input IO_RST_N
 );

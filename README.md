@@ -1,4 +1,4 @@
-# reqproof results
+# DVhole results
 
 Findings from auditing the test benches of open-source hardware blocks, each with a script you can run yourself using free tools.
 
@@ -23,7 +23,7 @@ Each folder under [`findings/`](findings/) holds one finding:
 - the added test or check, as a patch or a file;
 - `run.sh`, which reproduces the result and prints `reproduced` or `NOT reproduced`.
 
-You don't need any reqproof software. The scripts use git, bash, `patch` and the simulator the project itself uses.
+You don't need any DVhole software. The scripts use git, bash, `patch` and the simulator the project itself uses.
 
 | Finding | Project | What it shows |
 |---|---|---|
@@ -39,9 +39,9 @@ A Linux machine with free tools. On Ubuntu 24.04:
 ```sh
 sudo apt-get install build-essential python3-venv iverilog verilator gcc-riscv64-unknown-elf srecord libelf-dev
 # FuseSoC, for the two Ibex findings only:
-python3 -m venv ~/reqproof-venv
-~/reqproof-venv/bin/pip install -r requirements.txt
-export PATH="$HOME/reqproof-venv/bin:$PATH"
+python3 -m venv ~/dvhole-venv
+~/dvhole-venv/bin/pip install -r requirements.txt
+export PATH="$HOME/dvhole-venv/bin:$PATH"
 ```
 
 The I2C and AES findings need only Icarus Verilog and take seconds. The Ibex findings also use Verilator, FuseSoC and a RISC-V GCC, and take minutes (each script says how long). The results were measured with the Ubuntu 24.04 versions: Icarus Verilog 12.0, Verilator 5.020, GCC 13.2, and FuseSoC 2.4.3 as pinned in [`requirements.txt`](requirements.txt).

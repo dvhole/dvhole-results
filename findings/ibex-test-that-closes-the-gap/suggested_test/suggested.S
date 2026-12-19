@@ -1,5 +1,5 @@
-// reqproof suggested test for lowRISC Ibex: what the compliance suite never reaches.
-// Runs on reqproof_suggested_top.sv. Self-checking: each check writes its number to the
+// DVhole suggested test for lowRISC Ibex: what the compliance suite never reaches.
+// Runs on dvhole_suggested_top.sv. Self-checking: each check writes its number to the
 // control device on failure; the whole program ends with PASS (1). Expected values come
 // from the requirements (see the README), the RISC-V privileged
 // specification and Ibex's documentation, not from running the design.

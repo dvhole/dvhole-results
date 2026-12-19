@@ -36,15 +36,15 @@ one() {  # name, patch file or "-"
     if [ "$got" = "$want" ]; then c=pass
     else c="FAIL: $(printf '%s\n' $r | grep -v -x -F -f <(printf '%s\n' $KNOWN) | tr '\n' ' ')"; fi
     # Our test: its own top-level next to the compliance one, the same core and parameters.
-    mkdir -p dv/reqproof_suggested && cp "$here"/suggested_test/* dv/reqproof_suggested/
-    fusesoc --cores-root=. run --target=sim --setup --build reqproof:ibex:suggested \
+    mkdir -p dv/dvhole_suggested && cp "$here"/suggested_test/* dv/dvhole_suggested/
+    fusesoc --cores-root=. run --target=sim --setup --build dvhole:ibex:suggested \
       --verilator_options=-Wno-fatal > fusesoc_sug.log 2>&1 || { echo "build error (see $d/fusesoc_sug.log)"; exit; }
     riscv64-unknown-elf-gcc -march=rv32im_zicsr_zifencei -mabi=ilp32 -static -nostdlib -nostartfiles \
-      -T dv/reqproof_suggested/link.ld dv/reqproof_suggested/suggested.S -o suggested.elf &&
+      -T dv/dvhole_suggested/link.ld dv/dvhole_suggested/suggested.S -o suggested.elf &&
     riscv64-unknown-elf-objcopy -O binary suggested.elf suggested.bin &&
     srec_cat suggested.bin -binary -offset 0x0000 -byte-swap 4 -o suggested.vmem -vmem ||
       { echo "program build error"; exit; }
-    build/reqproof_ibex_suggested_0.1/sim-verilator/Vreqproof_suggested_top \
+    build/dvhole_ibex_suggested_0.1/sim-verilator/Vdvhole_suggested_top \
       --raminit=suggested.vmem --term-after-cycles=200000 > suggested.log 2>&1
     s=$(grep -aoE "SUGGESTED IBEX (PASS|FAIL check [0-9]+)" suggested.log | head -1)
     s=${s#SUGGESTED IBEX }; [ -n "$s" ] || s="FAIL (no verdict)"

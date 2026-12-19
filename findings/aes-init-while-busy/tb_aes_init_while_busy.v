@@ -1,4 +1,4 @@
-// Test for secworks AES, written by reqproof. Apache License 2.0.
+// Test for secworks AES, written by DVhole. Apache License 2.0.
 //
 // Requirement (AES-KEY-003): key expansion cannot run in parallel with block processing.
 // The project's own testbench writes init only while the core is idle, so it never tries.
