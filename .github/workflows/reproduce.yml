@@ -27,7 +27,7 @@ jobs:
       - name: Install the simulators and compiler (Ubuntu packages)
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends iverilog verilator gcc-riscv64-unknown-elf srecord
+          sudo apt-get install -y -q --no-install-recommends iverilog verilator gcc-riscv64-unknown-elf srecord libelf-dev
       - name: Install FuseSoC (Ibex findings only)
         if: startsWith(matrix.finding, 'ibex')
         run: |

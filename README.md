@@ -37,7 +37,7 @@ You don't need any reqproof software. The scripts use git, bash, `patch` and the
 A Linux machine with free tools. On Ubuntu 24.04:
 
 ```sh
-sudo apt-get install iverilog verilator gcc-riscv64-unknown-elf srecord
+sudo apt-get install build-essential python3-venv iverilog verilator gcc-riscv64-unknown-elf srecord libelf-dev
 # FuseSoC, for the two Ibex findings only:
 python3 -m venv ~/reqproof-venv
 ~/reqproof-venv/bin/pip install -r requirements.txt
