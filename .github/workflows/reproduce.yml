@@ -40,3 +40,7 @@ jobs:
           command -v fusesoc >/dev/null && fusesoc --version || true
       - name: Reproduce
         run: ./findings/${{ matrix.finding }}/run.sh
+      - name: Build logs (on failure)
+        if: failure()
+        run: |
+          for f in /tmp/tmp.*/*/fusesoc*.log; do [ -f "$f" ] || continue; echo "=== $f"; tail -40 "$f"; done
