@@ -58,7 +58,7 @@ The same scripts run on a clean Ubuntu machine on every change and once a week (
 
 ## Getting your test bench audited
 
-Want a test bench audited? The first audit of a public block is free: open an issue with a link to the project.
+Want a test bench audited? The first audit of a public block is free. Open an issue with a link to the project, or write to [audit@dvhole.com](mailto:audit@dvhole.com). How the audit works and what you get back is on [dvhole.com](https://dvhole.com).
 
 ## License
 
