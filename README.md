@@ -31,6 +31,9 @@ You don't need any DVhole software. The scripts use git, bash, `patch` and the s
 | [aes-init-while-busy](findings/aes-init-while-busy/) | secworks AES | A real design bug: init during block processing gave a wrong ciphertext with no error. Found by a test for a requirement the shipped test never exercised; the author fixed the design. |
 | [ibex-multiplier-never-built](findings/ibex-multiplier-never-built/) | lowRISC Ibex | The compliance CI never built the single-cycle multiplier its OpenTitan configuration selects: a planted bug in it went unseen. lowRISC fixed the test flow. |
 | [ibex-test-that-closes-the-gap](findings/ibex-test-that-closes-the-gap/) | lowRISC Ibex | The compliance CI noticed 368 of 657 planted bugs. With one added test written from the requirements, 612; every bug left is one no test can notice or one this build doesn't contain. A sample of eight reproduces with free tools. |
+| [sha256-ready-bit-never-checked](findings/sha256-ready-bit-never-checked/) | secworks SHA-256 | The shipped test passes with the ready bit stuck at 0, because it waits for any non-zero status. Our test waits for ready itself and catches it. |
+| [uart16550-test-compares-nothing](findings/uart16550-test-compares-nothing/) | OpenCores UART 16550 | The shipped test prints what it receives and compares none of it: it noticed none of 65 planted bugs, even one it prints on screen. Our test catches all 65. |
+| [wbuart32-parity-never-turned-on](findings/wbuart32-parity-never-turned-on/) | ZipCPU wbuart32 | The shipped tests never turn parity on, so an inverted parity check goes unseen. Our test runs every line format and catches it. |
 
 ## What you need
 
@@ -44,7 +47,7 @@ python3 -m venv ~/dvhole-venv
 export PATH="$HOME/dvhole-venv/bin:$PATH"
 ```
 
-The I2C and AES findings need only Icarus Verilog and take seconds. The Ibex findings also use Verilator, FuseSoC and a RISC-V GCC, and take minutes (each script says how long). The results were measured with the Ubuntu 24.04 versions: Icarus Verilog 12.0, Verilator 5.020, GCC 13.2, and FuseSoC 2.4.3 as pinned in [`requirements.txt`](requirements.txt).
+The I2C, AES, SHA-256 and UART 16550 findings need only Icarus Verilog and take seconds. The wbuart32 finding also builds the project's own Verilator tests and takes under a minute. The Ibex findings also use Verilator, FuseSoC and a RISC-V GCC, and take minutes (each script says how long). The results were measured with the Ubuntu 24.04 versions: Icarus Verilog 12.0, Verilator 5.020, GCC 13.2, and FuseSoC 2.4.3 as pinned in [`requirements.txt`](requirements.txt).
 
 ## Running
 

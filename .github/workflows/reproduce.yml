@@ -22,6 +22,9 @@ jobs:
           - aes-init-while-busy
           - ibex-multiplier-never-built
           - ibex-test-that-closes-the-gap
+          - sha256-ready-bit-never-checked
+          - uart16550-test-compares-nothing
+          - wbuart32-parity-never-turned-on
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Install the simulators and compiler (Ubuntu packages)

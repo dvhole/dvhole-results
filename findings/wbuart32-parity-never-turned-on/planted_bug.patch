@@ -1,0 +1,11 @@
+--- a/rtl/rxuart.v
++++ b/rtl/rxuart.v
+@@ -418,7 +418,7 @@
+ 		else if (parity_even)
+ 			// Parity even: The XOR of all bits including
+ 			// the parity bit must be zero.
+-			o_parity_err <= (calc_parity != ck_uart);
++			o_parity_err <= (calc_parity == ck_uart);
+ 		else
+ 			// Parity odd: the parity bit must equal the
+ 			// XOR of all the data bits.

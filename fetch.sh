@@ -11,6 +11,9 @@ ibex_before         https://github.com/lowRISC/ibex           741f02acd1a9dddf5d
 ibex_fixed          https://github.com/lowRISC/ibex           4abb56993de5b972c98a1158fca4e644eabb15e1
 ibex_audit          https://github.com/lowRISC/ibex           3d524f19ee8e464b3fb0e29c77dc9ff45934815a
 riscv_compliance    https://github.com/riscv/riscv-compliance 844c6660ef3f0d9b96957991109dfd80cc4938e2
+secworks_sha256     https://github.com/secworks/sha256   837c5cc396f001d18f2c765721c585716eb439ae
+olofk_uart16550     https://github.com/olofk/uart16550   dbc4d72fd5d12423cce84a3520900b3d79bfcd9b
+zipcpu_wbuart32     https://github.com/ZipCPU/wbuart32   f43a6b83c3a70fb2ac0696a45c5545b233fb860b
 "
 names=("$@"); [ ${#names[@]} -eq 0 ] && names=($(echo "$PINS" | awk 'NF {print $1}'))
 mkdir -p third_party

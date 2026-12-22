@@ -1,0 +1,11 @@
+--- a/src/rtl/sha256.v
++++ b/src/rtl/sha256.v
+@@ -177,7 +177,7 @@
+         end
+       else
+         begin
+-          ready_reg        <= core_ready;
++          ready_reg        <= 1'b0;
+           digest_valid_reg <= core_digest_valid;
+           init_reg         <= init_new;
+           next_reg         <= next_new;
